@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-page: #FAF8F5;
+    --primary-burgundy: #6A1B1A;
+    --burgundy-dark: #521312;
+    --burgundy-light: #832423;
+    --gold-accent: #D4AF37;
+    --gold-secondary: #C5A059;
+    --gold-light: #F4E8C1;
+    --text-charcoal: #2C2C2C;
+    --card-surface: #FFFDF9;
+    --border-champagne: #E8DDD3;
+    --mobile-nav-height: 68px;
+    --mobile-nav-total: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    :root {
+      --mobile-nav-height: 76px;
+    }
+  }
+
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-charcoal);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Golden shine sweep effect on hover */
+.golden-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.golden-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.golden-shine:hover::after {
+  opacity: 1;
+  animation: shine-sweep 0.75s ease-out forwards;
+}
+
+@keyframes shine-sweep {
+  0% {
+    left: -60%;
+  }
+  100% {
+    left: 140%;
+  }
+}
+
+/* Card lift and golden burgundy shadow */
+.card-luxury {
+  background-color: #FFFDF9;
+  border: 1px solid #E8DDD3;
+  border-radius: 18px;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-luxury:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px -8px rgba(106, 27, 26, 0.12),
+              0 0 0 1px rgba(212, 175, 55, 0.45);
+  border-color: #D4AF37;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #E8DDD3;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}
+
+/* ==========================================================================
+   PROMPT 28: LUXURY RENTAL COUNTDOWN 3D (BURGUNDY & GOLD) ANIMATIONS
+   ========================================================================== */
+
+/* Hiệu ứng C: Floating Motorcycle */
+@keyframes floating-moto {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-0.6deg);
+  }
+}
+
+.floating-moto {
+  animation: floating-moto 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+/* Synchronized Motorcycle Contact Shadow */
+@keyframes floating-shadow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+    filter: blur(3.5px);
+  }
+  50% {
+    transform: scale(0.88);
+    opacity: 0.45;
+    filter: blur(5px);
+  }
+}
+
+.floating-shadow {
+  animation: floating-shadow 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+/* Hiệu ứng A: Gold Circular Sweep around clock rim */
+@keyframes gold-circular-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.gold-sweep-anim {
+  animation: gold-circular-sweep 14s linear infinite;
+  will-change: transform;
+}
+
+/* Slow gold ambient breath */
+@keyframes gold-ambient-breathe {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.18), inset 0 0 20px rgba(212, 175, 55, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(212, 175, 55, 0.32), inset 0 0 28px rgba(212, 175, 55, 0.15);
+  }
+}
+
+.gold-ambient-glow {
+  animation: gold-ambient-breathe 6s ease-in-out infinite;
+}
+
+/* Hiệu ứng E: Hover Golden Border depth */
+.dial-3d-hover {
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 380ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dial-3d-hover:hover {
+  transform: translateY(-3.5px) scale(1.008);
+  box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.7),
+              0 0 50px rgba(212, 175, 55, 0.38),
+              inset 0 0 25px rgba(212, 175, 55, 0.22);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .floating-moto,
+  .floating-shadow,
+  .gold-sweep-anim,
+  .gold-ambient-glow,
+  .bell-swing,
+  .gold-bell-swing {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   HEADER V7: 3D GOLDEN BELL SWING ANIMATION & NOTIFICATION BADGE
+   ========================================================================== */
+
+@keyframes goldBellSwing {
+  0% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(-15deg);
+  }
+  30% {
+    transform: rotate(13deg);
+  }
+  45% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+  90% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.gold-bell-swing {
+  transform-origin: 50% 12%;
+  will-change: transform;
+}
+
+/* Periodic swing every 6 seconds to capture attention */
+.gold-bell-auto-swing {
+  animation: goldBellSwing 2.2s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+  animation-delay: 3s;
+  transform-origin: 50% 12%;
+}
+
+.nav-bell:hover .gold-bell-swing {
+  animation: goldBellSwing 1.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+/* Golden Halo Drop Shadow */
+.gold-bell-glow {
+  filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.65)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+.gold-bell-glow:hover {
+  filter: drop-shadow(0 0 10px rgba(246, 221, 134, 0.95)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+

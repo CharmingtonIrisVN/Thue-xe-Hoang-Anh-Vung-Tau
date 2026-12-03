@@ -1,0 +1,608 @@
+BẢNG DIỄN GIẢI NGUYÊN LÝ HOẠT ĐỘNG WEBSITE HOÀNG ANH VŨNG TÀU
+BẢN ĐẶC TẢ NGHIỆP VỤ V1.0 – Giao diện, quy trình, chức năng, tương tác, quản trị, dữ liệu và nguyên lý lập trình
+
+Phạm vi: Trang chủ, 9 trang trong, tài khoản khách hàng, hệ thống thuê xe, ví điểm, thanh toán, quản lý giao nhận, đồng hồ thuê xe, thông báo và Admin Dashboard.
+
+Tôi đã đối chiếu nội dung bảng 22 mục bạn cung cấp với video mới đính kèm dài 4 phút 26 giây, đồng thời sử dụng những giao diện và quy tắc đã phân tích trước đó.
+
+Video cho thấy các thao tác thực tế trên giao diện Burgundy–Gold: trang chủ, popup đặt xe, kiểm tra thông tin khách hàng, chuông thông báo, đồng hồ theo dõi thuê xe, bảng giá, ghi nhận thanh toán, xác nhận nhận xe và xử lý yêu cầu trả xe.
+
+Bản dưới đây được biên soạn theo cách có thể đưa vào tài liệu diễn giải nguyên lý hoạt động website để bàn giao cho đơn vị lập trình và nghiệm thu.
+PHẦN A. TỔNG QUAN MÔ HÌNH HOẠT ĐỘNG
+Hạng mục	Diễn giải chi tiết nguyên lý hoạt động
+Tổng quan mô hình website	Website hoạt động theo mô hình cho thuê xe máy, xe đạp điện và các thiết bị theo ngày, giờ tự chọn. Khách hàng lựa chọn xe, thời gian nhận/trả, số lượng, phụ kiện và phương thức thanh toán. Backend kiểm tra tình trạng xe trước khi xác nhận đơn.
+Hình thức thanh toán	Hỗ trợ hai luồng: (A) Đặt thuê trực tuyến, khách dùng điểm đã nạp, điểm ưu đãi hoặc điểm tích lũy hợp lệ và thanh toán phần còn thiếu nếu có; (B) Đặt xe trực tiếp không cần nạp tiền, khách gửi form yêu cầu, thanh toán tiền mặt hoặc chuyển khoản theo quy định và trạng thái xác nhận của doanh nghiệp.
+Hệ thống ví điểm	Tiền nạp được quy đổi thành điểm theo cấu hình Admin. Điểm gốc, điểm khuyến mãi và điểm tích lũy được theo dõi riêng. Khi khách thanh toán bằng điểm, hệ thống tự động trừ đúng nguồn điểm.
+Quản lý xe	Mỗi xe có mã định danh, loại xe, dòng xe, biển số, giá, tình trạng, lịch thuê, lịch giao nhận và bảo trì. Một xe không thể được phân cho hai hợp đồng có khoảng thời gian trùng nhau.
+Quản lý thời gian	Có hai đồng hồ độc lập: đồng hồ giữ xe 5 phút và đồng hồ theo dõi thời hạn hợp đồng. Cả hai lấy thời hạn từ máy chủ, không khởi tạo lại khi khách tải trang.
+Hệ thống thông báo	Thông báo hiển thị qua chuông trên Header, Dashboard, email và kênh quản trị được cấu hình. Mỗi thông báo có sự kiện, thời gian, trạng thái đã đọc và liên kết đến dữ liệu liên quan.
+Báo cáo	Admin có thể lọc, xem, xuất Excel/PDF theo khách hàng, phương tiện, đơn thuê, thanh toán, ví điểm, giao nhận, quá hạn, khiếu nại và bảo trì.
+Nhóm người dùng	Gồm khách chưa đăng nhập (Guest), khách đã đăng ký (User), nhân viên hoặc MOD có phân quyền và Administrator.
+Nguyên tắc giao diện	Duy trì Burgundy #6A1B1A, Gold #D4AF37, nền Cream #FAF8F5, thẻ trắng, viền vàng, tiêu đề sang trọng, các nút có hiệu ứng tráng gương và responsive trên Mobile.
+
+Sơ đồ tổng thể nghiệp vụ
+01. TRUY CẬP WEBSITE
+
+Trang chủ • Banner • Danh sách xe • Bảng giá
+
+
+02. CHỌN HÌNH THỨC ĐẶT XE
+
+Thành viên dùng ví điểm hoặc đặt trực tiếp không cần nạp
+
+
+03. TÌM XE & CHỌN THỜI GIAN
+
+Ngày nhận/trả • Giờ nhận/trả • Loại xe • Số lượng
+
+
+04. KIỂM TRA XE & GIỮ 5 PHÚT
+
+Kiểm tra trùng lịch • Khóa số lượng xe • Đếm ngược
+
+
+05. THÔNG TIN KHÁCH HÀNG
+
+Tự điền thông tin đã lưu • Kiểm tra phần còn thiếu
+
+
+06. THANH TOÁN / GỬI YÊU CẦU
+
+Điểm • Chuyển khoản • Cổng thanh toán • Tiền mặt theo chính sách
+
+
+07. XÁC NHẬN & GIAO NHẬN XE
+
+Tạo đơn • Thông báo • Ảnh bàn giao • Bắt đầu theo dõi hợp đồng
+
+
+08. THEO DÕI THỜI GIAN THUÊ
+
+Đếm ngược • Cảnh báo • Quá hạn • Yêu cầu hỗ trợ
+
+
+09. TRẢ XE & ĐỐI SOÁT
+
+Kiểm tra xe • Phụ kiện • Hoàn cọc • Tích lũy điểm thưởng
+
+
+10. HOÀN TẤT & BÁO CÁO
+
+Lịch sử • Biên nhận • Đánh giá • Excel/PDF • Audit Log
+
+
+
+PHẦN B. DIỄN GIẢI CHI TIẾT GIAO DIỆN TRANG CHỦ
+I. Giao diện Header, menu và điều hướng
+Thành phần	Giao diện hiển thị và nguyên lý hoạt động
+Topbar	Hiển thị thông tin liên hệ, Hotline hoặc nội dung vận hành theo cấu hình. Trên Mobile, thu gọn các thông tin thứ yếu để tránh chật màn hình.
+Logo Hoàng Anh	Logo vàng Gold nằm bên trái, kèm tên thương hiệu và mô tả dịch vụ. Nhấp logo điều hướng về Trang chủ.
+Trang Chủ	Nhấp mở trang chủ hoặc cuộn về đầu trang nếu đang ở trang chủ. Menu Active có đường gạch dưới Gold.
+Xe & Thiết Bị / Đặt Thuê Xe	Mở danh mục xe máy, xe số, xe đạp điện, loa kéo và các phương tiện hiện có. Nhấp dòng xe mở danh sách hoặc trang chi tiết tương ứng.
+Bảng Giá	Mở trang bảng giá, hiển thị giá theo loại xe, ngày thuê, kỳ thuê và chính sách.
+Xe Đang Thuê	Kiểm tra đăng nhập; User đã xác thực được xem danh sách xe đang thuê, đồng hồ và các thao tác hợp đồng.
+Ví Điểm & Tài Khoản	Mở Dashboard khách hàng, số dư điểm, nạp tiền, lịch sử điểm, điểm tích lũy, thông tin cá nhân.
+Cẩm Nang	Mở trang Cẩm Nang/Tin tức. Nội dung được quản lý theo danh mục ba cấp và bài viết chi tiết.
+Quản Trị	Chỉ mở Dashboard khi tài khoản có quyền hợp lệ. Backend phải kiểm tra quyền ngay cả khi nút Admin bị ẩn.
+Chuông vàng 3D	Biểu tượng nằm trên Header, có hiệu ứng lắc nhẹ khi hover hoặc có thông báo mới. Nhấp mở Dropdown thông báo, có bộ lọc, số chưa đọc và nút xem tất cả.
+Đăng nhập / Tài khoản	Khi chưa đăng nhập, nhấp mở Popup đăng nhập. Sau khi đăng nhập, hiển thị tài khoản hoặc avatar và các lựa chọn cá nhân.
+Mobile Menu	Chuyển điều hướng thành Hamburger/Drawer; giữ chuông thông báo ở vị trí dễ quan sát.
+
+Nguyên lý hiệu ứng: Menu hover chuyển màu và xuất hiện gạch Gold trong khoảng 180–250ms; chuông lắc một nhịp giảm dần biên độ; Dropdown mở bằng Fade và TranslateY; popup có overlay và Scale 0.97 → 1.
+II. Banner Hero và Slider xe tiêu biểu
+Thành phần	Diễn giải
+Vị trí	Khu vực lớn ở đầu trang, Desktop chia hai phần: giới thiệu bên trái và Slider xe bên phải.
+Tiêu đề	“KHÁM PHÁ VŨNG TÀU” và “THEO CÁCH CỦA BẠN”. Dùng kiểu chữ sang trọng, phân biệt hai dòng, đúng hệ nhận diện.
+Mô tả	Giới thiệu dịch vụ thuê xe, các dòng xe phục vụ, ưu điểm và khu vực giao nhận. Nội dung quản lý được từ Admin.
+CTA đặt xe	Nút Gold “ĐẶT THUÊ XE NGAY”, hover có hiệu ứng ánh sáng quét từ trái sang phải. Nhấp mở luồng đặt xe.
+CTA xem giá	Nút phụ “XEM BẢNG GIÁ”, nhấp điều hướng đến bảng giá.
+Slider xe	Mỗi slide có ảnh xe, tên, loại xe, mô tả, thông số, giá thuê và nút đặt. Khi chuyển slide, ảnh và toàn bộ dữ liệu đi kèm phải đổi đồng bộ.
+Chọn xe trực tiếp	Khách nhấp nút đặt ngay trên Slider, hệ thống lưu ID xe đang chọn và chuyển đúng dữ liệu xe vào Popup. Không được hiển thị dữ liệu xe khác.
+Ảnh xe	Lấy từ danh mục phương tiện đã được Admin nhập, không sử dụng ảnh mặc định của xe khác trong đơn hàng thật.
+Responsive	Desktop bố trí hai cột; Mobile xếp nội dung giới thiệu trước, khung xe bên dưới, không che nút đặt xe.
+
+III. Form tìm xe theo ngày giờ
+Bước	Diễn giải
+1. Chọn ngày nhận	Nhấp trường mở Date Picker. Không cho chọn ngày đã qua hoặc không hợp lệ.
+2. Chọn giờ nhận	Mở Dropdown/Time Picker, hiển thị đúng định dạng 24 giờ hoặc định dạng được cấu hình.
+3. Chọn ngày trả	Ngày trả phải hợp lệ so với ngày nhận và chính sách kỳ thuê.
+4. Chọn giờ trả	Hệ thống tính thời điểm kết thúc dự kiến và hiển thị đúng lịch.
+5. Loại phương tiện	Chọn xe máy, xe số, xe đạp điện, loa kéo hoặc loại được Admin kích hoạt.
+6. Số lượng	Khách chọn số lượng muốn thuê, không vượt quá lượng xe khả dụng.
+7. Tìm kiếm	Frontend gửi thời gian và điều kiện đến backend. Backend kiểm tra lịch đặt, giữ xe, xe đang thuê và xe bảo trì.
+8. Kết quả	Hiển thị xe còn trống, tên, hình ảnh, giá, tiện ích, số lượng và CTA.
+9. Không có xe	Hiển thị: “Không tìm thấy xe phù hợp với thời gian đã chọn. Vui lòng thay đổi ngày, giờ hoặc lựa chọn dòng xe khác.”
+
+IV. Khu vực 10 dịch vụ & tiện ích
+Giữ cách trình bày các thẻ theo ảnh tham chiếu: icon nổi, tên chức năng, mô tả ngắn, viền Gold, hover nâng nhẹ và có điều hướng.
+Thẻ	Nguyên lý khi nhấp
+Đặt Thuê Xe	Mở luồng tìm xe, chọn xe và đặt thuê
+Điểm Thưởng	Mở thông tin điểm tích lũy và điều kiện nhận
+Đếm Ngược Thời Gian	Kiểm tra đăng nhập, mở Xe Đang Thuê
+Ví Điểm	Mở trang số dư và giao dịch
+Thanh Toán QR	Mở phương thức thanh toán phù hợp với yêu cầu nạp/đơn đang xử lý
+Lịch Sử Đặt Xe	Mở lịch sử thuộc tài khoản
+Báo Cáo & Thống Kê	Hiển thị thống kê phù hợp quyền User/Admin
+Giao Nhận Xe	Mở trang giao nhận và xác nhận
+Hướng Dẫn	Mở quy trình và FAQ
+Hỗ Trợ	Mở trung tâm hỗ trợ/khiếu nại
+
+Tên và thứ tự thẻ cuối cùng cần bám theo nội dung đang cấu hình trên website. Nếu danh mục thực tế khác, giữ nội dung gốc và chỉ liên kết đúng chức năng.
+V. Khu vực Xe Đang Thuê và đồng hồ 3D
+Đây là thành phần nổi bật trong video mới.
+THEO DÕI HÀNH TRÌNH
+
+36:35:49
+THỜI GIAN CÒN LẠI
+
+
+48 giờ
+
+Tổng thời gian
+
+
+400.000đ
+
+Tiền thuê
+
+
+40
+
+Điểm dự kiến
+
+
+
+
+Mô phỏng cách trình bày đồng hồ; các số là ví dụ, không phải hợp đồng đang hoạt động.
+Thành phần	Diễn giải hoạt động
+Đồng hồ vòng tròn	Hiển thị thời gian theo dạng tổng số giờ:phút:giây, ví dụ 36:35:49. Tổng giờ có thể lớn hơn 24.
+Trong thời gian thuê	Đếm ngược từ thời điểm hiện tại đến thời điểm kết thúc hợp đồng đã lưu trên máy chủ.
+Sau thời hạn	Chuyển trạng thái quá hạn, có thể đếm lên số giờ:phút:giây quá hạn.
+Hình xe	Hiển thị đúng ảnh xe thuộc đơn đang thuê; có thể bổ sung chuyển động nhẹ.
+Thông tin hợp đồng	Mã đơn, biển số, xe, thời gian nhận/trả, địa chỉ giao nhận, phụ kiện, tiền thuê, tiền cọc và điểm đã sử dụng.
+Nhiều xe	Mỗi xe/đơn có một thẻ riêng và thời hạn riêng. Không lấy một đồng hồ để hiển thị tất cả các xe.
+Gia hạn	Chỉ gửi yêu cầu gia hạn hoặc thực hiện gia hạn theo quyền Admin đã cấu hình. Không tự kéo dài thời gian ở frontend.
+Trả xe ngay	Mở Popup kiểm tra phụ kiện, tình trạng xe, địa điểm trả, ảnh bàn giao và yêu cầu đối soát.
+Hỗ trợ 24/7	Có nút Hotline, nhấp trên Mobile để gọi trực tiếp.
+Điểm đến gợi ý	Hiển thị các bài Cẩm Nang/địa điểm phù hợp, mỗi thẻ dẫn tới bài chi tiết.
+
+Trong các khung hình của video, có trạng thái đồng hồ quá hạn hiển thị dấu cộng trước thời lượng. Vì vậy, cần thiết kế riêng hai trạng thái còn hạn và quá hạn, chứ không chỉ đổi số đếm.
+
+PHẦN C. BẢNG DIỄN GIẢI NGUYÊN LÝ NGHIỆP VỤ ĐẶT THUÊ XE
+VI. Quy trình Popup đặt thuê xe ba bước
+Popup phải giữ phong cách trong video: tiêu đề Burgundy, phần thân Cream, tiến trình ba bước, thời gian giữ xe, các nhóm form bo góc và nút Gold.
+Giai đoạn	Giao diện, nguyên lý và chức năng
+Mở Popup	Nhấn “ĐẶT THUÊ” từ Slider, danh sách xe hoặc bảng giá. Lưu ID phương tiện, ảnh, tên, giá, ngày giờ đã chọn. Nếu chưa chọn thời gian, yêu cầu nhập thời gian trước khi xác định xe trống.
+Kiểm tra giữ xe	Khi người dùng xác nhận chọn xe/số lượng, backend kiểm tra lại khả dụng và tạo khóa tạm nếu đủ điều kiện. Đồng hồ 05:00 chỉ bắt đầu sau khi khóa được cấp thành công.
+Bước 1 – Chọn xe & ngày	Dropdown xe, ngày/giờ nhận, ngày/giờ trả, số lượng, phụ kiện miễn phí, đơn giá, tạm tính, tiền cọc và điểm thưởng dự kiến.
+Bước 2 – Khách hàng	Họ tên, số điện thoại, email, số CCCD/Hộ chiếu nếu cần, địa điểm nhận xe và ghi chú. Thông tin đã được lưu và được phép sử dụng được tự động điền sẵn.
+Bước 3 – Thanh toán	Chọn phương thức, hiển thị điểm khả dụng, số điểm sử dụng, số tiền còn phải thanh toán, QR hoặc thông tin thanh toán, tiền cọc và tổng hợp đơn thuê.
+Quay lại	Khách được quay lại bước trước, dữ liệu đang nhập không mất. Nếu thay đổi xe, số lượng hoặc khoảng thuê, backend phải kiểm tra và cập nhật khóa tạm hợp lệ.
+Xác nhận	Backend kiểm tra tính hợp lệ của đơn, quyền sở hữu khóa xe, trạng thái thanh toán, số dư và thời hạn khóa trước khi chuyển trạng thái.
+Thành công	Hiển thị mã đơn, thông tin xe, thời gian thuê, trạng thái thanh toán và hướng dẫn nhận xe. Gửi thông báo đến các bên theo quy định.
+Thất bại	Hiển thị lỗi phù hợp: hết xe, hết giờ giữ, không đủ điểm, thanh toán chưa hoàn tất, kết nối lỗi hoặc thông tin thiếu. Không tự tạo đơn thành công.
+
+VII. Kiểm tra xe còn trống theo thời gian thực
+Trường hợp	Nguyên lý xử lý
+Số lượng ban đầu	Ví dụ dòng Air Blade có 25 xe được khai báo trong kho.
+Đã được thuê/giữ	Có 8 xe không khả dụng trong khoảng thời gian khách chọn.
+Kết quả	Backend trả về còn 17 xe, Frontend hiển thị “Còn 17 chiếc”.
+Khách chọn 3 xe	Backend kiểm tra và giữ đúng 3 xe nếu tất cả còn khả dụng. Số lượng hiển thị cho khách khác giảm từ 17 xuống 14.
+Khách khác cùng đặt	Backend phải khóa/đặt chỗ theo giao dịch nguyên tử hoặc cơ chế tương đương, không cho đặt trùng.
+Xe đang bảo trì	Loại khỏi danh sách khả dụng trong khoảng thời gian bảo trì.
+Không còn xe	Hiển thị “Hết xe. Vui lòng chọn thời gian khác.” Nút thuê chuyển sang Disabled.
+Thay đổi ngày giờ	Kiểm tra lại khả dụng, không sử dụng kết quả cũ để xác nhận đơn mới.
+
+Điều kiện kiểm tra trùng thời gian:
+\[
+\text{Đơn A bắt đầu}<\text{Đơn B kết thúc}
+\]
+
+và
+\[
+\text{Đơn A kết thúc}>\text{Đơn B bắt đầu}
+\]
+
+Nếu cả hai điều kiện cùng đúng, hai khoảng thời gian giao nhau. Xe đã được giữ/đặt trong khoảng giao nhau không được cấp cho đơn khác, trừ khi quy tắc bàn giao và thời gian đệm cho phép một trường hợp không thực sự trùng.
+VIII. Cơ chế giữ xe 05:00
+Trạng thái	Diễn giải
+Khởi tạo khóa	Backend xác định các xe cụ thể hoặc số lượng xe được giữ, gắn hold_id, tài khoản/phiên và thời điểm hết hạn.
+Bắt đầu đếm	Frontend hiển thị 05:00, đồng bộ với hạn giữ do backend cung cấp.
+Còn 03:00	Giữ nguyên dữ liệu đã chọn; khách có thể tiếp tục khai báo và thanh toán.
+Còn 01:00	Có thể hiển thị cảnh báo màu Gold hoặc đỏ nhẹ, nhưng không tự gia hạn thời gian.
+Hết 00:00	Backend tự xác định khóa đã hết hiệu lực, giải phóng xe nếu chưa có giao dịch giữ chỗ hợp lệ khác.
+Thanh toán đang xử lý	Áp dụng chính sách rõ ràng cho yêu cầu thanh toán đã khởi tạo, tránh tình huống tiền về sau khi xe đã được cấp cho khách khác.
+Tải lại trang	Thời gian giữ không quay lại 05:00; khách nhận lại hạn giữ thực tế của phiên còn hợp lệ.
+Khách hủy	Hủy giữ xe theo trạng thái backend, cập nhật tồn kho và đóng Popup.
+
+Cảnh báo kỹ thuật: Không nên dựa vào setInterval ở trình duyệt để quyết định xe đã hết hạn giữ. Timer trên giao diện chỉ có chức năng hiển thị; máy chủ phải là nguồn quyết định cuối cùng.
+IX. Cơ chế kiểm tra và sử dụng điểm
+Nội dung	Quy định hoạt động
+Kiểm tra số dư	Lấy số dư điểm khả dụng tại backend khi khách tiến hành thanh toán.
+Đủ điểm	Khách có thể chọn dùng điểm theo chính sách. Backend giữ hoặc trừ số điểm hợp lệ khi xác nhận.
+Thiếu điểm	Thông báo “Bạn không đủ điểm để thanh toán đơn thuê này. Vui lòng nạp thêm hoặc chọn phương thức thanh toán khác.”
+Nút Nạp Tiền	Mở trang Nạp Tiền, giữ dữ liệu đơn thuê nếu thời hạn giữ xe vẫn còn hiệu lực.
+Điểm khuyến mãi	Có điều kiện sử dụng và hạn dùng riêng theo chương trình.
+Điểm tích lũy	Cho phép giảm tiền thuê lần tiếp theo theo tỷ lệ và hạn mức Admin cấu hình.
+Điểm bị giữ tạm	Không được dùng đồng thời cho giao dịch khác.
+Trừ điểm thành công	Lưu giao dịch gồm mã đơn, nguồn điểm, số điểm trước/sau, thời gian và mã tham chiếu.
+Hủy đơn/hoàn điểm	Thực hiện giao dịch hoàn hoặc điều chỉnh có lưu nhật ký, không xóa giao dịch cũ.
+
+X. Nạp tiền, đổi điểm và tích lũy thưởng
+Trang Nạp Tiền sử dụng giao diện số 04 đã xây dựng: Sidebar tài khoản, bảng số dư, 9 gói nạp, khu vực thanh toán và lịch sử.
+Hạng mục	Diễn giải nguyên lý
+Tỷ lệ quy đổi	Mặc định 1.000 VNĐ = 1 điểm nạp gốc. Có thể cấu hình theo chính sách đã được phê duyệt.
+Gói nạp	Khách chọn một trong các gói đang hoạt động; giao diện hiển thị điểm gốc, điểm khuyến mãi và tổng điểm sẽ nhận.
+Thanh toán chuyển khoản	Backend tạo yêu cầu nạp và nội dung chuyển khoản nhận diện giao dịch. Chỉ cộng điểm khi đối soát xác minh đã nhận đúng tiền.
+Thanh toán VNPay/GPAY	Chỉ bật phương thức thực sự đã tích hợp và kiểm thử; trạng thái “Sắp hỗ trợ” nếu chưa hoạt động.
+Điểm nạp gốc	Phát sinh từ tiền thật đã thanh toán, có giá trị sử dụng theo chính sách.
+Điểm ưu đãi	Phần điểm được tặng theo gói nạp hoặc chương trình khuyến mãi.
+Điểm tích lũy	Phần điểm được thưởng khi hoàn tất chuyến thuê hợp lệ.
+Tỷ lệ tích lũy đề xuất	10% số điểm gốc hoặc tiền thực thanh toán cho dịch vụ thuê đủ điều kiện.
+Thời điểm cộng thưởng	Sau khi hoàn thành chuyến thuê, xác nhận trả xe và đối soát khoản tiền thuê.
+Dùng điểm lần sau	Khách có thể chọn dùng điểm tích lũy để giảm tiền thuê, với mức tối đa do Admin cấu hình.
+Chống thưởng lặp	Không tạo điểm tích lũy mới trên phần thanh toán bằng điểm thưởng cũ hoặc điểm tặng, theo chính sách đề xuất.
+
+Ví dụ minh họa:
+Tiền nạp500.000đ
+
+Điểm gốc500 điểm
+
+Ưu đãi gói nạp 12%
+
++60 điểm
+
+
+Tổng điểm nhận
+560
+
+
+Nếu khách sử dụng 200 điểm gốc để thuê xe, hoàn thành chuyến thuê hợp lệ và áp dụng tỷ lệ thưởng 10%:
+Điểm tích lũy mới
++20 điểm
+
+Minh họa gói 500.000đ có ưu đãi 12% theo giao diện trước đó. Tỷ lệ và hạn mức phải được thống nhất với bảng gói chính thức trong Admin.
+XI. Luồng đặt xe nhanh không cần nạp tiền
+Đây là luồng độc lập, cần giữ nguyên để phù hợp nút “ĐẶT XE NHANH KHÔNG CẦN NẠP TIỀN”.
+Bước	Diễn giải
+1	Khách nhấp “ĐẶT XE NHANH KHÔNG CẦN NẠP TIỀN”.
+2	Mở Popup/form riêng, không bắt buộc nạp điểm trước.
+3	Khách nhập họ tên, điện thoại, email nếu có, xe, số lượng, ngày giờ, địa điểm nhận và ghi chú.
+4	Backend kiểm tra dữ liệu và tình trạng xe.
+5	Tạo yêu cầu đặt xe với trạng thái CHỜ XÁC NHẬN, không tự ghi nhận là đã thanh toán.
+6	Gửi thông báo đến Dashboard Admin/MOD và các email được cấu hình.
+7	Nhân viên liên hệ khách, xác nhận phương thức thanh toán và điều kiện giao nhận.
+8	Khi đã xác nhận hợp lệ, chuyển trạng thái đơn và khóa lịch xe tương ứng.
+9	Nếu khách không xác nhận hoặc yêu cầu hết hạn, đóng/hủy yêu cầu theo quy tắc.
+
+Nếu luồng đặt trực tiếp cũng giữ xe trong 5 phút, phải áp dụng cùng cơ chế khóa tạm của backend. Không nên mặc định giữ xe vô thời hạn chỉ vì khách đã gửi form.
+XII. Xác nhận nhận xe và trả xe
+Trong video mới xuất hiện các Popup phục vụ giao nhận, bao gồm một màn hình xác nhận nhận phương tiện và một màn hình xử lý phiếu hoàn trả.
+Giai đoạn	Nguyên lý
+Chuẩn bị giao xe	Nhân viên kiểm tra biển số, hình xe, nhiên liệu/pin, phụ kiện, hợp đồng và địa điểm giao.
+Xác nhận nhận xe	Khách/nhân viên được quyền kiểm tra và xác nhận tình trạng xe; có thể tải ảnh thực tế, số km và ghi chú.
+Ghi nhận thời điểm	Lưu thời điểm giao thực tế và thời điểm bắt đầu tính thuê theo quy tắc hợp đồng; không tự thay đổi thời hạn đã thỏa thuận nếu chính sách không cho phép.
+Kích hoạt đơn đang thuê	Đơn chuyển sang trạng thái ĐANG THUÊ sau khi đạt điều kiện bàn giao.
+Yêu cầu trả xe	Khách nhấp “TRẢ XE NGAY”, mở Popup thông tin phương tiện, phụ kiện và hướng dẫn bàn giao.
+Kiểm tra trả xe	Nhân viên xác nhận tình trạng xe, xăng/pin, phụ kiện, số km, thời gian và phí phát sinh.
+Hoàn cọc	Đối soát khoản cọc, xác định số tiền thực hoàn theo chính sách. Không tự thông báo hoàn 100% nếu chưa kiểm tra hoặc hoàn tiền thành công.
+Kết thúc đơn	Chuyển trạng thái hoàn thành khi việc bàn giao và đối soát đạt điều kiện; cập nhật lịch sử và thông báo.
+Tích điểm	Điểm thưởng đủ điều kiện được cộng sau khi hoàn thành và đối soát.
+
+XIII. Đồng hồ thuê xe, cảnh báo và quá hạn
+Trạng thái	Nội dung hiển thị và xử lý
+Chưa có xe thuê	“Bạn chưa có đơn thuê xe đang hoạt động.” Có nút “KHÁM PHÁ XE NGAY”.
+Chờ nhận	Hiển thị xe, mã đơn, thời gian và địa điểm nhận, trạng thái chờ bàn giao.
+Đang thuê	Hiển thị Timer HH:MM:SS, số ngày/giờ thuê, tiền thuê, xe, địa điểm trả và phụ kiện.
+Sắp hết thời gian	Theo ngưỡng Admin cấu hình, hệ thống tạo thông báo và cảnh báo trên giao diện.
+Quá hạn	Đồng hồ đếm lên, đổi sang màu cảnh báo và hiển thị “Đơn thuê xe đã quá hạn”.
+Phí phát sinh	Tính theo quy tắc từng giờ hoặc phần giờ do Admin quy định. Ví dụ 30 điểm/giờ nếu đó là mức đang có hiệu lực.
+Ví không đủ	Không cho ví khả dụng xuống âm; ghi khoản phí còn thiếu vào công nợ đơn để đối soát.
+Đang yêu cầu trả xe	Hiển thị trạng thái nhân viên đang xử lý, tiếp tục tính thời gian/phí theo quy tắc kết thúc thuê.
+Hoàn tất	Dừng Timer và lưu thời điểm kết thúc thực tế, trạng thái đối soát, hóa đơn và thưởng điểm.
+Gia hạn	Theo quy định bạn cung cấp: mặc định không được tự gia hạn, trừ khi Admin cho phép hoặc phê duyệt.
+
+Điểm cần chốt: Một ví dụ trong bảng mẫu nói khách đặt từ 12:00 đến 12:00 hôm sau nhưng nhận xe thực tế lúc 15:00 thì “đồng hồ vẫn đếm 24 giờ”. Cách này cần sửa câu chữ để tránh lập trình sai:
+- Tổng thời lượng hợp đồng: 24 giờ, không thay đổi.
+- Thời gian thực còn lại khi nhận lúc 15:00: 21 giờ, nếu hợp đồng vẫn kết thúc 12:00 hôm sau.
+Hệ thống phải hiển thị rõ hai giá trị nếu cần: Tổng thời lượng đã đặt và Thời gian còn lại đến hạn trả. Không được tiếp tục hiện 24 giờ còn lại vào lúc 15:00 khi thời điểm trả là 12:00 hôm sau.
+
+PHẦN D. BẢNG DIỄN GIẢI NGUYÊN LÝ HOẠT ĐỘNG 9 TRANG TRONG
+XIV. Trang 01 – ĐẶT THUÊ XE
+Khu vực giao diện	Nội dung và cách hoạt động
+Banner	Hiển thị “ĐẶT THUÊ XE MÁY VŨNG TÀU”, hình xe nổi bật, mô tả và CTA tìm xe.
+Form tìm kiếm	Chọn ngày nhận/trả, giờ nhận/trả, số lượng, loại phương tiện.
+Bộ lọc xe	Tất cả, xe tay ga, xe số, xe điện, loa kéo và bộ lọc phụ theo dòng xe.
+Thẻ xe	Ảnh, tên, biển số nếu được phép công khai, giá, tiện ích, trạng thái và số lượng còn.
+Xem chi tiết	Mở Popup chứa ảnh xe, thông số kỹ thuật, trang bị, giá thuê, tiền cọc và quy định.
+Đặt xe	Mở Popup ba bước, điền sẵn dữ liệu xe vừa chọn.
+Giữ xe	Backend khóa số lượng hợp lệ trong 5 phút.
+Thanh toán	Điểm, chuyển khoản/cổng thanh toán hoặc luồng đặt trực tiếp theo chính sách.
+Kết quả	Hiển thị mã đơn, tình trạng xác nhận, thông tin giao nhận và hướng dẫn tiếp theo.
+
+XV. Trang 02 – TRA CỨU LỊCH SỬ THUÊ XE
+Khu vực	Nguyên lý
+Banner	“LỊCH SỬ THUÊ XE CỦA BẠN”.
+Thống kê	Tổng đơn, đang thuê, hoàn thành, đã hủy, điểm sử dụng và giá trị thuê theo dữ liệu được phép xem.
+Bộ lọc	Mã đơn, tên xe, ngày thuê, trạng thái, loại xe.
+Danh sách	Mã đơn, xe, biển số, thời gian nhận/trả, tiền thuê, điểm sử dụng, trạng thái.
+Chi tiết đơn	Nhấp mở Popup hợp đồng, thanh toán, giao nhận, ảnh và các khoản điều chỉnh.
+Biên nhận	Tải PDF/in biên nhận từ dữ liệu xác nhận thực tế.
+Điểm thưởng	Hiển thị điểm dự kiến, đã cộng, đã điều chỉnh theo từng đơn.
+Quyền truy cập	Khách chỉ xem được đơn của mình; Admin/MOD xem theo phân quyền.
+
+XVI. Trang 03 – NẠP TIỀN & VÍ ĐIỂM
+Khu vực	Nguyên lý
+Sidebar	Thông tin tài khoản, Tổng quan, Đặt thuê, Xe đang thuê, Lịch sử, Nạp điểm, Thông báo, Hồ sơ.
+Tổng số dư	Hiển thị điểm khả dụng và tỷ lệ quy đổi.
+Phân loại điểm	Điểm nạp gốc, điểm ưu đãi, điểm tích lũy, điểm chờ cộng.
+Gói nạp	Chín mệnh giá đang được sử dụng trong giao diện; mỗi thẻ có ưu đãi, điểm nhận, số tiền.
+Chọn gói	Khi nhấp, đánh dấu thẻ Gold và cập nhật bảng tóm tắt.
+Phương thức	Chuyển khoản ngân hàng, VNPay hoặc phương thức đã tích hợp.
+Xác nhận nạp	Chỉ cộng điểm sau khi nhận và xác minh tiền.
+Điểm tích lũy	Thể hiện tỷ lệ thưởng, điều kiện cộng và thời hạn.
+Đổi điểm	Khách dùng điểm tích lũy giảm giá ở bước thanh toán của đơn thuê mới.
+Lịch sử	Phân loại nạp, bonus, thưởng, sử dụng, hoàn, hết hạn, điều chỉnh.
+Đối soát	Trường hợp số dư âm hoặc sai lệch phải được kiểm tra sổ giao dịch.
+
+Bảng 9 gói nạp tham chiếu giao diện hiện có:
+Tiền nạp	Điểm gốc	Điểm bonus	Tổng điểm
+150.000đ	150	0	150
+200.000đ	200	10	210
+300.000đ	300	30	330
+450.000đ	450	45	495
+500.000đ	500	60	560
+1.000.000đ	1.000	150	1.150
+2.000.000đ	2.000	400	2.400
+5.000.000đ	5.000	1.250	6.250
+10.000.000đ	10.000	4.000	14.000
+
+Đây là bảng tham chiếu từ giao diện trước đó. Nếu Admin hoặc hợp đồng chính thức quy định các giá trị khác, cần thống nhất và lưu phiên bản chính sách trước khi lập trình phát hành điểm thật.
+XVII. Trang 04 – BẢNG GIÁ THUÊ XE & THIẾT BỊ
+Thành phần	Cách hoạt động
+Banner	“BẢNG GIÁ THUÊ XE & THIẾT BỊ NIÊM YẾT”.
+Tab bảng giá	Theo ngày, tuần, tháng và Lễ/Tết.
+Bộ lọc	Loại phương tiện, dòng xe, giá, tình trạng khả dụng.
+Danh sách	Ảnh, tên xe, thông số, giá, tiền cọc và CTA.
+Xem chi tiết	Mở Accordion/Popup thông tin trang bị, vận hành, bảo dưỡng được công khai và chính sách.
+Cập nhật giá	Giá lấy từ bảng cấu hình có hiệu lực theo ngày, dòng xe và kỳ thuê.
+Đặt thuê	Nhấp mở Popup đặt xe với đúng xe, giá và thời gian.
+Giá hết hiệu lực	Không dùng giá cũ để xác nhận đơn mới; đơn đã xác nhận giữ bản ghi giá áp dụng tại thời điểm đặt.
+
+XVIII. Trang 05 – HƯỚNG DẪN SỬ DỤNG
+Thành phần	Cách hoạt động
+Banner	“HƯỚNG DẪN THUÊ XE HOÀNG ANH VŨNG TÀU”.
+Danh mục	Đăng ký, đăng nhập, nạp tiền, tìm xe, đặt thuê, nhận xe, theo dõi thời gian, trả xe, tích điểm.
+Quy trình 10 bước	Mỗi thẻ có số thứ tự, icon, tiêu đề, mô tả và nút xem chi tiết.
+Nội dung hướng dẫn	Có bài viết, ảnh và video do Admin quản lý.
+FAQ	Nhấp câu hỏi để mở phần giải đáp.
+Điều hướng	Nút trong mỗi bước dẫn tới chức năng đúng; không chỉ mở một thông báo chung.
+Mobile	Các bước xếp dọc, có thể cuộn dễ dàng.
+
+XIX. Trang 06 – KHIẾU NẠI & HỖ TRỢ
+Thành phần	Cách hoạt động
+Banner	“TRUNG TÂM HỖ TRỢ & KHIẾU NẠI”.
+Form	Họ tên, điện thoại, email, mã đơn, nhóm khiếu nại, nội dung, hình ảnh đính kèm.
+Loại yêu cầu	Phương tiện, thanh toán, ví điểm, giao nhận, hoàn cọc, thái độ phục vụ hoặc vấn đề khác.
+Gửi yêu cầu	Kiểm tra dữ liệu, tải ảnh, tạo mã phiếu và lưu backend.
+Thông báo	Gửi tới khách và Admin/MOD phụ trách.
+Trạng thái	Mới tiếp nhận, Đang xử lý, Chờ bổ sung, Đã giải quyết, Đã đóng.
+Tra cứu	User xem phiếu của mình và lịch sử phản hồi.
+Kênh hỗ trợ	Hotline, Zalo, Messenger, email, Google Maps.
+Tính bảo mật	Giới hạn quyền xem hồ sơ và tệp khiếu nại, tránh lộ dữ liệu khách hàng.
+
+XX. Trang 07 – ĐẶT THUÊ DỊCH VỤ KHÁC
+Thành phần	Nguyên lý
+Banner	“DỊCH VỤ & TIỆN ÍCH BỔ SUNG”.
+Danh mục	Thuê xe điện, loa kéo, thiết bị hoặc dịch vụ khác do Admin kích hoạt.
+Thẻ dịch vụ	Hình ảnh, tên dịch vụ, mô tả, đơn giá, đơn vị tính và CTA.
+Xem chi tiết	Mở trang hoặc Popup chi tiết sản phẩm/dịch vụ.
+Form yêu cầu	Dịch vụ, số lượng, thời gian, địa điểm nhận, thông tin khách.
+Kiểm tra tồn	Dịch vụ có quản lý số lượng phải kiểm tra tồn và trùng lịch.
+Thanh toán	Theo bảng giá và hình thức được phép cho từng dịch vụ.
+Quản trị	Admin quản lý danh mục, sản phẩm, giá, ảnh và tình trạng.
+
+XXI. Trang 08 – ĐỊA CHỈ NHẬN XE & GIAO XE TẬN NƠI
+Thành phần	Nguyên lý
+Banner	“NHẬN XE LINH HOẠT – GIAO XE TẬN NƠI”.
+Thông tin điểm giao	Địa điểm cửa hàng, khu vực hỗ trợ, thời gian giao nhận, chính sách phí.
+Bản đồ	Hiển thị vị trí hoặc các điểm nhận xe đã được xác minh.
+Form giao xe	Họ tên, điện thoại, mã đơn, địa chỉ, ngày giờ giao và ghi chú.
+Địa điểm trả	Có thể chọn trả tại cửa hàng hoặc địa điểm được hỗ trợ.
+Phí giao nhận	Lấy từ cấu hình Admin; nếu chưa có giá thì hiển thị chờ báo giá.
+Xác nhận nhận xe	Tải ảnh, số km, mức nhiên liệu/pin, tình trạng phụ kiện và thời điểm bàn giao.
+Xác nhận trả xe	Tải ảnh trả xe, số km, tình trạng thực tế và chữ ký/xác nhận nếu có.
+Phân quyền	User gửi yêu cầu, nhân viên xử lý, Admin/MOD duyệt theo quyền.
+Báo cáo	Xuất danh sách giao nhận, thời gian, nhân viên và chứng từ hợp lệ.
+
+XXII. Trang 09 – TIN TỨC & CẨM NANG
+Thành phần	Nguyên lý
+Banner	“CẨM NANG KHÁM PHÁ VŨNG TÀU”.
+Danh mục cấp 1	Du lịch, Ẩm thực, Địa điểm vui chơi và các chủ đề mới.
+Danh mục cấp 2	Kinh nghiệm, ăn uống, mua sắm, giải trí, hướng dẫn.
+Danh mục cấp 3	Các nhóm bài chi tiết hoặc phân cấp chuyên sâu theo cấu hình CMS.
+Bài nổi bật	Slider hoặc thẻ lớn có ảnh, tiêu đề, mô tả và liên kết.
+Danh sách bài	Ảnh đại diện, tiêu đề, ngày đăng, danh mục, mô tả và nút đọc tiếp.
+Bài chi tiết	Breadcrumb, H1, ảnh, H2/H3, nội dung, bài liên quan và CTA đặt xe.
+Quản trị SEO	Slug, title, description, alt ảnh, canonical và dữ liệu có cấu trúc phù hợp.
+Admin	Cho tạo/sửa/xóa hoặc ẩn bài theo quyền, quản lý danh mục đa cấp.
+
+
+PHẦN E. DIỄN GIẢI DASHBOARD KHÁCH HÀNG VÀ ADMIN
+XXIII. Dashboard User
+Nhóm chức năng	Diễn giải
+Hồ sơ	Avatar, tên, điện thoại, email, thông tin cần thiết và trạng thái xác minh.
+Ví điểm	Tổng số dư, điểm gốc, điểm ưu đãi, điểm tích lũy, điểm chờ cộng.
+Đơn đang thuê	Hiển thị một hoặc nhiều thẻ xe kèm Timer và thao tác.
+Lịch sử thuê	Tra cứu đơn, thời gian, số tiền, điểm sử dụng và trạng thái.
+Lịch sử nạp	Tiền nạp, gói, điểm gốc, điểm bonus, trạng thái thanh toán.
+Thông báo	Tin liên quan đến đặt xe, nạp điểm, thời gian thuê, hỗ trợ.
+Giao nhận	Thông tin nhận/trả và ảnh xác nhận được quyền xem.
+Điểm tích lũy	Điểm dự kiến, điểm đã cộng, lịch sử sử dụng và hạn dùng.
+Khiếu nại	Danh sách phiếu hỗ trợ, nội dung phản hồi, trạng thái.
+Đánh giá	Sau khi thuê hoàn tất, khách có thể gửi đánh giá theo chính sách.
+Bố cục Mobile	Ưu tiên đưa thẻ Xe Đang Thuê và đồng hồ lên đầu Dashboard khi có đơn đang hoạt động.
+
+XXIV. Dashboard Admin & MOD
+Module	Nguyên lý hoạt động
+Tổng quan	KPI tổng đơn, đơn đang xử lý, xe đang thuê, xe còn trống, quá hạn, xe bảo trì, thanh toán chờ đối soát.
+Khách hàng	Danh sách tài khoản, hồ sơ, lịch sử, trạng thái, quyền và hành vi nghiệp vụ được phép quản lý.
+Danh mục xe	Quản lý nhóm xe, dòng xe, cấu hình, hình ảnh và số lượng.
+Xe	Mã xe, biển số, ảnh, loại, giá, tình trạng, lịch sử sử dụng và bảo dưỡng.
+Bảng giá	Cấu hình giá theo xe, ngày thường, cuối tuần, kỳ thuê, Lễ/Tết và phụ phí.
+Đơn thuê	Tìm kiếm, lọc, xem hợp đồng, trạng thái, thanh toán, giao nhận và nhật ký.
+Giữ xe	Theo dõi khóa xe còn hiệu lực, thời điểm hết hạn và các trường hợp cần xử lý.
+Ví điểm	Số dư, điểm nạp, điểm ưu đãi, điểm tích lũy, sử dụng, hoàn, đối soát.
+Nạp tiền	Danh sách yêu cầu, số tiền thực nhận, gói nạp, phương thức, mã giao dịch và trạng thái.
+Khuyến mãi	Tạo gói nạp, tỷ lệ bonus, quy tắc tích lũy và hạn mức đổi điểm.
+Giao nhận	Phân công nhân viên, lịch giao, ảnh, xác nhận, phí và tình trạng xe.
+Quá hạn	Danh sách đơn quá hạn, số giờ, phí phát sinh, trạng thái đã thu/chưa thu.
+Gia hạn đặc biệt	Admin xử lý yêu cầu gia hạn, kiểm tra lịch xe, cập nhật hợp đồng và ghi nhật ký.
+Khiếu nại	Phân công người xử lý, phản hồi, chuyển trạng thái, lưu chứng cứ.
+Thông báo	Quản lý thông báo sự kiện, thông báo chung và người nhận.
+Bảo trì	Quản lý thay nhớt theo km/ngày, người thực hiện, chi phí, lịch sử và trạng thái xe.
+Nội dung	Quản lý bài viết, danh mục, Banner, hướng dẫn, chính sách và Cẩm Nang.
+Báo cáo	Bộ lọc, thống kê và xuất Excel/PDF.
+Nhân viên & phân quyền	Cấp quyền theo nhiệm vụ; MOD chỉ được thực hiện hành động đã được cho phép.
+Cấu hình Email	Danh sách người nhận, mẫu email, phương thức gửi, SMTP/Host Mail và trạng thái gửi.
+Audit Log	Ghi nhận ai thao tác, tác động đến dữ liệu nào, thời điểm, giá trị trước/sau và lý do.
+
+XXV. Hệ thống gửi Email và thông báo tự động
+Sự kiện	Người nhận và hành vi
+Đăng ký tài khoản	Gửi email xác nhận hoặc thông báo phù hợp cho User; Admin/MOD chỉ nhận dữ liệu cần thiết theo quyền.
+Đặt xe thành công	Gửi email User, thông báo Admin/MOD, tạo thông báo chuông.
+Thanh toán chờ xác minh	Thông báo tình trạng đang chờ, không ghi “thành công”.
+Nạp điểm thành công	Gửi xác nhận tiền đã nhận, điểm gốc, bonus và mã giao dịch.
+Sắp hết giờ giữ xe	Gửi thông báo giao diện hoặc email nếu phù hợp thời gian; không tạo quá nhiều email lặp.
+Sắp hết thời gian thuê	Theo ngưỡng Admin đặt, nhắc khách và người quản lý.
+Quá hạn	Ghi sự kiện, thông báo cho User và nhân viên liên quan.
+Yêu cầu trả xe	Chuyển đến bộ phận giao nhận, cập nhật trên Dashboard.
+Hoàn cọc	Chỉ gửi xác nhận “đã hoàn tiền” khi giao dịch hoàn thực sự hoàn tất.
+Khiếu nại	Gửi mã phiếu, trạng thái và thông tin phản hồi.
+
+Cơ chế Gmail/Host Mail: Đề xuất dùng hệ thống gửi email có hàng đợi, khả năng gửi lại khi lỗi, theo dõi trạng thái và cấu hình máy chủ SMTP/dịch vụ email phù hợp. Có thể cấu hình nhiều hộp thư người nhận và kênh gửi dự phòng.
+
+Không nên xem “hộp thư Gmail đầy” là tình huống có thể tự khắc phục bằng cách chuyển sang Host Mail: nếu hộp thư đích đã đầy, việc đổi máy chủ gửi không bảo đảm thư được nhận. Dashboard và kho lưu dữ liệu hệ thống mới là nguồn theo dõi chính; email chỉ là kênh thông báo bổ sung.
+
+PHẦN F. BẢNG TRẠNG THÁI, CƠ CHẾ KỸ THUẬT VÀ NGHIỆM THU
+XXVI. Trạng thái vòng đời đơn thuê
+Trạng thái	Hiển thị cho User	Backend/Admin
+DRAFT – Đang chọn	Form đặt xe đang nhập	Chưa xác nhận thuê
+HOLDING – Giữ xe	Đồng hồ 05:00	Đã tạo khóa tạm theo thời hạn
+HOLD_EXPIRED – Hết giờ giữ	Yêu cầu chọn lại	Giải phóng khóa hết hiệu lực
+PENDING_PAYMENT – Chờ thanh toán	Chờ xác minh giao dịch	Theo dõi kết quả thanh toán và thời hạn
+PENDING_CONFIRMATION – Chờ xác nhận	Hiển thị mã yêu cầu	Nhân viên tiếp nhận đặt trực tiếp
+CONFIRMED – Đã xác nhận	Hiển thị lịch nhận xe	Giữ lịch xe theo đơn đã xác nhận
+WAITING_HANDOVER – Chờ giao	Hiển thị hướng dẫn nhận	Ghi nhận điều phối và bàn giao
+ACTIVE – Đang thuê	Timer đếm ngược	Theo dõi thời hạn hợp đồng
+OVERDUE – Quá hạn	Timer đếm lên, cảnh báo	Tính phí theo cấu hình
+RETURN_REQUESTED – Yêu cầu trả	Chờ tiếp nhận bàn giao	Nhân viên xử lý và đối soát
+COMPLETED – Hoàn thành	Biên nhận, lịch sử, điểm thưởng	Đóng hợp đồng và hoàn tất đối soát
+CANCELLED – Đã hủy	Hiển thị lý do và hoàn điểm nếu có	Cập nhật lịch và giao dịch bù trừ
+
+Mỗi trạng thái cần được kiểm soát bằng điều kiện chuyển trạng thái. Ví dụ: không cho chuyển trực tiếp từ DRAFT sang ACTIVE khi chưa có xác nhận hợp lệ.
+XXVII. Quản lý bảo trì, thay nhớt và tình trạng xe
+Thông tin	Nguyên lý
+Km hiện tại	Nhân viên cập nhật từ số công-tơ-mét thực tế.
+Km thay nhớt gần nhất	Lưu số km tại lần bảo dưỡng trước.
+Chu kỳ thay nhớt	Admin cấu hình theo từng loại xe; ví dụ 2.000 km.
+Mốc thời gian	Admin cấu hình theo ngày; ví dụ 45 ngày kể từ lần thay nhớt.
+Sắp đến hạn	Thông báo khi gần chạm ngưỡng km hoặc ngày.
+Quá hạn	Cảnh báo Admin/MOD, yêu cầu xử lý bảo dưỡng.
+Trạng thái xe	Có thể chuyển sang Bảo trì để không cho thuê trong thời gian không khả dụng.
+Lịch sử	Ngày bảo dưỡng, km, loại nhớt, chi phí, người thực hiện, ghi chú và chứng từ.
+Xuất báo cáo	Danh sách xe sắp đến hạn, quá hạn và lịch sử bảo dưỡng.
+
+XXVIII. Tiêu chuẩn giao diện và hiệu ứng
+Thành phần	Quy định hiển thị
+Header	Burgundy, Gold, cố định hoặc Sticky theo thiết kế, không che nội dung
+Nút chính	Nền Gold, chữ Burgundy đậm, hiệu ứng tráng gương
+Nút phụ	Viền Gold/Burgundy, hover chuyển màu nhẹ
+Card	Nền trắng/kem, bo góc, viền Gold khi hover
+Input	Focus ring rõ ràng, lỗi hiển thị sát trường
+Dropdown	Mở mượt, không gây tràn khung
+Popup	Overlay, Fade/Scale trong 180–240ms
+Slider	Ảnh và thông tin đổi đồng bộ
+Chuông	Lắc nhẹ một lần khi hover/sự kiện mới
+Timer	Chuyển trạng thái rõ ràng, không reset
+Loading	Có Skeleton/Spinner, hạn chế nhấp gửi trùng
+Error	Thông báo lỗi cụ thể và cách xử lý
+Mobile	Form một cột, menu thu gọn, nút đủ lớn, không tràn ngang
+Accessibility	Hỗ trợ bàn phím, nhãn form, focus và giảm chuyển động
+
+XXIX. Những điểm cần thống nhất trước khi lập trình chính thức
+Qua tài liệu và video, có một số điểm chưa hoàn toàn thống nhất. Tôi đề xuất giải quyết như sau:
+Vấn đề	Nội dung đang khác nhau	Phương án đề xuất
+Bắt buộc nạp trước khi thuê	Có luồng bắt buộc ví điểm và luồng đặt trực tiếp	Giữ hai luồng rõ ràng, dùng chung kho xe
+Giá trị một điểm	Tài liệu/giao diện có những phiên bản quy đổi khác nhau	Thống nhất 1 điểm = 1.000đ theo chính sách được phê duyệt
+Bonus gói nạp	Bảng hợp đồng và hình ví điểm khác số liệu	Dùng một bảng gói chính thức có phiên bản hiệu lực
+Thưởng 10%	Tính ngay khi đặt hoặc sau khi thuê	Chỉ ghi dự kiến khi đặt; cộng khả dụng sau hoàn tất và đối soát
+Gia hạn	Có Popup tự gia hạn nhưng quy định gốc không cho	Mặc định yêu cầu Admin phê duyệt
+Tính thời gian	24 giờ, ngày tự chọn, mốc giờ cố định	Cấu hình theo loại bảng giá; đồng hồ luôn dựa trên thời điểm kết thúc thực tế của hợp đồng
+Phí quá hạn	Ví dụ 15 điểm/giờ và 30 điểm/giờ xuất hiện ở các tài liệu	Lấy mức đang có hiệu lực trong Admin, không hardcode
+Tiền cọc	Có lời hứa hoàn 100% trong popup	Hiển thị quyền hoàn theo điều kiện; xác minh thực tế trước khi báo đã hoàn
+Đơn trực tiếp	Có thể đặt không đăng nhập	Phải có quy trình xác thực liên hệ và trạng thái chờ xác nhận
+9 trang trong	Tên hạng mục cũ ghi 8 nhưng liệt kê 9	Giữ đủ 9 trang theo danh sách hiện tại
+
+
+PHẦN G. BẢNG KIỂM THỬ NGHIỆM THU WEBSITE
+Checklist nghiệm thu
+0/20
+
+
+
+[ ] Khách chưa đăng nhập xem trang chủ, xe, bảng giá và Cẩm Nang
+
+[ ] Đăng ký, đăng nhập thường và đăng nhập Google hoạt động đúng
+
+[ ] Tìm xe theo khoảng ngày giờ và số lượng
+
+[ ] Hai khách không thể đặt trùng xe và thời gian
+
+[ ] Giữ xe 5 phút và tự giải phóng khi hết hạn
+
+[ ] Popup ba bước luôn giữ đúng xe và giá đã chọn
+
+[ ] Thông tin khách đã có được tự động điền đúng
+
+[ ] Luồng dùng ví điểm và luồng đặt trực tiếp được tách rõ
+
+[ ] Thanh toán chỉ được xác nhận sau khi backend xác minh
+
+[ ] Điểm gốc, bonus và điểm tích lũy được tính riêng
+
+[ ] Điểm thưởng chỉ cộng sau khi thuê hoàn thành
+
+[ ] Timer thuê không reset và đồng bộ nhiều thiết bị
+
+[ ] Phí quá hạn được ghi nhận theo quy tắc được phê duyệt
+
+[ ] Gia hạn chỉ hoạt động theo quyền Admin
+
+[ ] Ảnh nhận/trả xe và biên nhận được lưu đúng đơn
+
+[ ] Thông báo chuông và email phản ánh đúng trạng thái
+
+[ ] Lịch sử thuê và nạp tiền tra cứu theo đúng tài khoản
+
+[ ] Xuất Excel/PDF đúng dữ liệu và quyền
+
+[ ] Admin quản lý bảo trì, thay nhớt và xe không khả dụng
+
+[ ] Cả 9 trang hiển thị tốt trên Desktop và Mobile
+
+ Sao chép checklist để bàn giao
+KẾT LUẬN VÀ KIẾN NGHỊ TRIỂN KHAI
+Bản diễn giải đã hệ thống hóa nội dung theo 29 nhóm đặc tả, từ mô hình hoạt động, giao diện trang chủ, popup đặt thuê xe, 9 trang trong cho đến User Dashboard, Admin, ví điểm, thanh toán, bảo trì và báo cáo.
+
+Để triển khai đúng quy trình, tôi đề xuất chia thành ba phần công việc có thể nghiệm thu độc lập:
+
+Giai đoạn 1 – Giao diện và tương tác: Hoàn thiện trang chủ, 9 trang trong, Header, chuông thông báo, Hero Slider, Popup, bộ lọc, các trạng thái và Responsive Mobile. Giữ nguyên dữ liệu thực đang có.
+
+Giai đoạn 2 – Nghiệp vụ và dữ liệu: Tích hợp xác thực, kho xe theo thời gian thực, khóa xe 5 phút, quản lý đơn, thanh toán, ví điểm, đồng hồ thuê và đối soát giao nhận.
+
+Giai đoạn 3 – Quản trị và nghiệm thu: Hoàn thiện Admin, MOD, email, Excel/PDF, bảo trì, khiếu nại, quản lý nội dung, nhật ký, bảo mật và kiểm thử tải.
+
+Nguyên tắc cuối cùng: Giao diện đẹp phải phản ánh đúng dữ liệu và trạng thái thật. Nút “Đặt thành công”, thông báo “Đã cộng điểm”, “Đã hoàn cọc” hoặc “Đã thanh toán” chỉ được xuất hiện khi nghiệp vụ tương ứng đã được máy chủ xác nhận.
+
+Đây là bản đặc tả nguyên lý hoạt động đề xuất để triển khai, không phải xác nhận rằng tất cả chức năng đã tồn tại hoặc đang vận hành hoàn chỉnh trong mã nguồn hiện tại. Những điểm còn khác nhau giữa hợp đồng, video và các phiên bản thiết kế cần được chốt trước khi lập trình phần giao dịch thật.

@@ -1,0 +1,8 @@
+{
+  "name": "Remix Gởi design HOÀNG ANH VŨNG TÀU - Thuê Xe Máy, Xe Đạp Điện \u0026 Loa Kéo",
+  "description": "Dịch vụ cho thuê xe máy, xe đạp điện và loa kéo cao cấp tại Vũng Tàu. Đặt thuê trực tuyến nhanh chóng, tích lũy điểm thưởng và dịch vụ chuyên nghiệp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
